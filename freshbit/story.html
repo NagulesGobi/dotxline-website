@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("fb-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t}}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- the story's id rides along, so the App Store banner opens it in the app -->
+<meta name="apple-itunes-app" content="app-id=6833701874">
+<title>FreshBit · Story</title>
+<meta name="description" content="A story on FreshBit: design, UX/UI, AI and dev news, scored for credibility before it reaches you.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="A story on FreshBit">
+<meta property="og:description" content="Design, UX/UI, AI and dev news, scored for credibility. Free on the App Store.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://freshbit.dotxline.com/assets/press/screens/freshbit-showcase-light.jpg">
+<meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fb.css?v=37">
+<style>
+  /* the story page: one card, the way FreshBit shows a story, and the way into the app */
+  .sp{max-width:620px;margin:0 auto;padding:110px 16px 64px}
+  .sp-card{border-radius:24px;overflow:hidden;background:var(--g-bg,rgba(255,255,255,.6));box-shadow:var(--g-shadow,0 14px 40px -8px rgba(10,10,12,.18));border:1px solid var(--g-edge,rgba(10,10,12,.06))}
+  .sp-img{aspect-ratio:16/9;background:#1C1C22 center/cover no-repeat}
+  .sp-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+  .sp-tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:700 12px/1 Inter,system-ui,sans-serif}
+  .sp-pill{height:24px;padding:0 10px;border-radius:12px;display:inline-flex;align-items:center;background:rgba(127,127,140,.16)}
+  .sp-pill.ok{background:#C8F550;color:#0A0A0C}
+  .sp-cat{display:inline-flex;align-items:center;gap:6px;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+  .sp-cat i{width:7px;height:7px;border-radius:4px;display:inline-block}
+  .sp h1{font-family:Montserrat,system-ui,sans-serif;font-weight:800;font-size:clamp(24px,5vw,32px);line-height:1.18;letter-spacing:-.02em;margin:0}
+  .sp-sum{font-size:17px;line-height:1.5;opacity:.85;margin:0}
+  .sp-meta{font-size:13px;opacity:.65}
+  .sp-cta{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .sp-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;font-weight:700;font-size:16px;text-decoration:none}
+  .sp-btn.main{background:#5B2BFF;color:#fff}
+  .sp-btn.alt{background:rgba(127,127,140,.14);color:inherit}
+  .sp-note{text-align:center;font-size:13px;opacity:.6;margin-top:14px}
+  .sp-empty{text-align:center;padding:40px 0;opacity:.7}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="FreshBit home"><span class="tile"><svg viewBox="15 15 70 70" aria-hidden="true"><path fill="#0A0A0C" fill-rule="evenodd" d="M50 20H80V50C80 66.6 66.6 80 50 80H20V50C20 33.4 33.4 20 50 20ZM34.5 61.5L61.5 34.5L66.5 39.5L39.5 66.5Z"/></svg></span>FreshBit</a>
+</div></header>
+
+<main id="main" class="sp">
+  <article class="sp-card" id="card" aria-live="polite">
+    <div class="sp-body"><p class="sp-empty">Loading the story…</p></div>
+  </article>
+  <div class="sp-cta">
+    <a class="sp-btn main" id="open" href="https://apps.apple.com/app/id6833701874">Read it in FreshBit</a>
+    <a class="sp-btn alt" href="https://apps.apple.com/app/id6833701874" rel="noopener">Get FreshBit on the App Store</a>
+  </div>
+  <p class="sp-note">FreshBit reads 51 trusted sources every 30 minutes and scores every story before it reaches you. Free, no adverts.</p>
+</main>
+
+<script>
+(function () {
+  // public, read-only story data (the same the app reads); the key only allows reading published stories
+  var API = "https://bujcvubfwonmthzyokad.supabase.co/rest/v1/fb_stories";
+  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1amN2dWJmd29ubXRoenlva2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MjIyNTYsImV4cCI6MjEwOTk5ODI1Nn0.kkamx_hSwubY2yLGHgDlK-lFCHRfsyw7B1PpmkAfgo4";
+  var CAT = { design: ["Design", "#14B8A6"], ux: ["UX/UI", "#E8578A"], ai: ["AI", "#2F7BF6"], dev: ["Dev", "#F2802F"] };
+  var STATUS = { verified: "✓ Confirmed", reported: "Reported", developing: "Developing" };
+  var id = Number(new URLSearchParams(location.search).get("id"));
+  var card = document.getElementById("card");
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var none = function (msg) { card.innerHTML = '<div class="sp-body"><p class="sp-empty">' + msg + "</p></div>"; };
+  if (!id) return none("This link doesn’t point to a story. The newest stories are in the app.");
+
+  // on iPhone with FreshBit installed, "Read it in FreshBit" opens the story in the app
+  document.getElementById("open").href = "freshbit://story/" + id;
+  document.querySelector('meta[name="apple-itunes-app"]').content = "app-id=6833701874, app-argument=freshbit://story/" + id;
+
+  fetch(API + "?select=id,title:display_title,summary:display_summary,category,status,score,source_count,primary_source,published_at,image:display_image&id=eq." + id + "&status=neq.held",
+    { headers: { apikey: KEY, Authorization: "Bearer " + KEY } })
+    .then(function (r) { return r.json(); })
+    .then(function (rows) {
+      var s = rows && rows[0];
+      if (!s || !s.title) return none("This story isn’t available any more. The newest stories are in the app.");
+      document.title = s.title + " · FreshBit";
+      var cat = CAT[s.category] || ["News", "#5B2BFF"];
+      var when = new Date(s.published_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+      card.innerHTML =
+        (s.image ? '<div class="sp-img" role="img" aria-label="" style="background-image:url(\'' + esc(s.image) + '\')"></div>' : "") +
+        '<div class="sp-body">' +
+          '<div class="sp-tags"><span class="sp-pill' + (s.status === "verified" ? " ok" : "") + '">' + esc(STATUS[s.status] || s.status) + "</span>" +
+          '<span class="sp-cat"><i style="background:' + cat[1] + '"></i>' + esc(cat[0]) + "</span></div>" +
+          "<h1>" + esc(s.title) + "</h1>" +
+          (s.summary ? '<p class="sp-sum">' + esc(s.summary) + "</p>" : "") +
+          '<div class="sp-meta">' + esc(s.primary_source) + " · " + s.source_count + (s.source_count === 1 ? " source" : " sources") + " · scored " + s.score + "/100 · " + esc(when) + "</div>" +
+        "</div>";
+    })
+    .catch(function () { none("Couldn’t load the story. Check your connection, or read it in the app."); });
+})();
+</script>
+</body>
+</html>
